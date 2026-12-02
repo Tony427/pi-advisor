@@ -204,7 +204,7 @@ describe("native Pi Codemode Advisor composition", () => {
       expect(value.decision).toBeUndefined();
       expect(value.thinking).toBeUndefined();
       expect(h.results[0].content[0].text).toBe(
-        `Advisor (provider/advisor)\n\n${value.text}`
+        `Advisor (provider/advisor)\n\n${value.text}\n\nadviceId: advice-1 (pass as followUpTo to continue this consultation)`
       );
       expect(h.results[0].details.thinking).toBe("Private thinking");
       expect(h.results[0].usage.cost.total).toBe(0.01);

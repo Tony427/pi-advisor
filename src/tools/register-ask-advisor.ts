@@ -410,7 +410,9 @@ export const registerAskAdvisorTool = ({
           const response: AgentToolResult<AdvisorToolDetails> = {
             content: [
               {
-                text: `${result.followUp ? "Advisor follow-up" : "Advisor"} (${result.model})\n\n${result.markdown}`,
+                // The model only sees content, never details or structuredContent,
+                // so the id that followUpTo needs must be printed here.
+                text: `${result.followUp ? "Advisor follow-up" : "Advisor"} (${result.model})\n\n${result.markdown}${result.adviceId ? `\n\nadviceId: ${result.adviceId} (pass as followUpTo to continue this consultation)` : ""}`,
                 type: "text",
               },
             ],

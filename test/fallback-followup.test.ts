@@ -298,6 +298,13 @@ describe("Advisor follow-up payload cache", () => {
             text: second.details.text,
           });
           expect(second.content[0].text).toContain("Advisor follow-up");
+          // The model sees only content: each id must be printed there.
+          expect(first.content[0].text).toContain(
+            `adviceId: ${first.details.adviceId}`
+          );
+          expect(second.content[0].text).toContain(
+            `adviceId: ${second.details.adviceId}`
+          );
           expect(session.consumedCalls).toBe(2);
           expect(second.details.adviceId).not.toBe(first.details.adviceId);
         }

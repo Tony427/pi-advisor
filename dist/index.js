@@ -10447,7 +10447,9 @@ var registerAskAdvisorTool = ({
               {
                 text: `${result.followUp ? "Advisor follow-up" : "Advisor"} (${result.model})
 
-${result.markdown}`,
+${result.markdown}${result.adviceId ? `
+
+adviceId: ${result.adviceId} (pass as followUpTo to continue this consultation)` : ""}`,
                 type: "text"
               }
             ],

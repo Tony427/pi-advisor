@@ -8,6 +8,12 @@ if (!existsSync(resolve(projectRoot, "bun.lock"))) {
   process.exit(0);
 }
 
+// A consumer install from git (pi install git:..., which runs npm install
+// --omit=dev) uses the committed dist and never builds, so Bun is not needed.
+if ((process.env.npm_config_omit ?? "").split(/[\s,]+/u).includes("dev")) {
+  process.exit(0);
+}
+
 const localPrefix = process.env.npm_config_local_prefix;
 
 if (localPrefix && resolve(localPrefix) !== projectRoot) {
